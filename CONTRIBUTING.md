@@ -1,5 +1,7 @@
 # Contributing
 
+> **This repository is archived.** It no longer accepts issues, pull requests or security reports, and no fixes will be released. You are welcome to fork it; see [ARCHIVE.md](ARCHIVE.md).
+
 Queuewright accepts focused changes that preserve its offline safety and
 compatibility contracts. Read the [architecture guide](docs/ARCHITECTURE.md)
 before moving code or changing a JSON or HTTP interface.

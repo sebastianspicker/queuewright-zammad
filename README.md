@@ -1,5 +1,7 @@
 # Queuewright
 
+> **Archived proof of concept.** This repository is no longer maintained and is provided "as is", without warranty or support. This project shows that a Zammad helpdesk configuration can be described, validated and planned offline as code with open-source software, so it can be reviewed before anyone changes a live system. **Alternatives:** [Zammad admin interface and REST API](https://docs.zammad.org/en/latest/api/intro.html), [zammad_py](https://pypi.org/project/zammad_py/). See [Alternatives](#alternatives).
+
 Queuewright validates local JSON descriptions of Zammad configuration and
 compiles deterministic symbolic plans for review. Queuewright Studio edits the
 same model through a loopback-only browser application.
@@ -9,11 +11,11 @@ same model through a loopback-only browser application.
 <details>
 <summary>Status and limitations</summary>
 
-**Project status:** Queuewright is an independent experimental project for offline Zammad
-configuration models and symbolic plans. Developed independently alongside my main
-professional work. The unpublished alpha is a starting point for evaluating and adapting
-configuration designs; formats and Studio workflows may change. It does not apply
-configuration to a tenant.
+**Project status: archived proof of concept.** This project shows that a Zammad helpdesk
+configuration can be described, validated and planned offline as code with open-source
+software, so it can be reviewed before anyone changes a live system. It is no longer
+maintained and is provided "as is". Review and test it before reuse; you are responsible
+for adapting it to your needs. It does not apply configuration to a tenant.
 
 **Disclaimer.** Plans, validation results and readiness labels are local design artifacts,
 not deployment or compliance approval. Administrators must verify the intended tenant
@@ -21,8 +23,7 @@ behavior, permissions and operational consequences before implementing a design 
 
 </details>
 
-The project is an unpublished alpha. File formats and Studio workflows may
-change before `1.0.0`.
+The last state is `0.1.0-alpha.1`. File formats and Studio workflows are not stable.
 
 Queuewright does not discover tenants, read credentials, make outbound
 requests, or apply configuration. Plans, graphs, and `ready` states are local
@@ -143,6 +144,15 @@ security procedures are in [RELEASING.md](RELEASING.md) and
 The [Studio demo](https://sebastianspicker.github.io/queuewright-zammad/) is a
 client-only GitHub Pages build. It uses bundled fictional data and has no API,
 persistence, tenant connection, or configuration-apply capability.
+
+## Alternatives
+
+These projects cover the same ground and are maintained.
+
+| Project | What it is | Type | Link |
+| --- | --- | --- | --- |
+| Zammad admin interface and REST API | Configure Zammad directly, by hand or by script | built-in | [docs.zammad.org](https://docs.zammad.org/en/latest/api/intro.html) |
+| zammad_py | Python client for the Zammad REST API | open source | [pypi.org](https://pypi.org/project/zammad_py/) |
 
 ## License
 

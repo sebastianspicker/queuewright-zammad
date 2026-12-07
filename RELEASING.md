@@ -1,5 +1,7 @@
 # Release procedure
 
+> Written before the repository was archived. No further release will be made.
+
 Queuewright has no automated package-publication or GitHub Release workflow.
 The Pages workflow deploys only the client-side Studio demo, after manual
 dispatch from main. Branch and pull-request updates never deploy it. Tags, release
