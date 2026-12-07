@@ -18,15 +18,17 @@ python3 -m pip install ./experimental/connected_control
 ```
 
 The ledger fully authenticates the audit chain and replays its derived
-operational facts when it opens. After that, it may reuse an in-memory-only
-verified snapshot while the protected anchor, SQLite connection counters and
-schema versions, exact schema definitions, and owner-controlled file identity
-all remain unchanged. Each write takes a SQLite immediate transaction before
-preflight, validates its audit tail and affected operational rows before
-commit, and reconciles the protected anchor under a second write lock. Any
-unexplained change, nonstandard schema, temporary schema object, rollback, or
-anchor update failure discards the fast path and requires a complete replay.
-`verify_audit_chain()` always scans the current chain.
+operational facts when it opens. After that:
+
+- It may reuse an in-memory-only verified snapshot while the protected anchor,
+  SQLite connection counters and schema versions, exact schema definitions, and
+  owner-controlled file identity all remain unchanged.
+- Each write takes a SQLite immediate transaction before preflight, validates its
+  audit tail and affected operational rows before commit, and reconciles the
+  protected anchor under a second write lock.
+- Any unexplained change, nonstandard schema, temporary schema object, rollback,
+  or anchor update failure discards the fast path and requires a complete replay.
+- `verify_audit_chain()` always scans the current chain.
 
 Run the comparable append benchmark from the repository root. It creates and
 removes a separate temporary ledger for each sample and reports all samples

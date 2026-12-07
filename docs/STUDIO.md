@@ -53,18 +53,26 @@ The browser calls `GET /api/v1/catalog` and `POST /api/v2/compile-editor` throug
 `studio-ui/src/api/client.ts`. The other routes remain compatibility and
 inspection surfaces.
 
-The editor response uses `representation: "editor-1"`. Its bundle is present
-only at `project.bundle`. Graph operation nodes omit `desired`; the client
-restores it from the plan operation with the same `id`. Capability nodes retain
-their own `desired` values. Hashes refer to the complete canonical artifacts,
-and the client restores those artifacts before presenting or exporting them.
-The packaged `queuewright-editor-compile.schema.json` describes this response.
-Invalid JSON and parser numeric or nesting limits return a structured HTTP 400
-`invalid_json` error. Ambiguous HTTP message framing is rejected and the
-connection is closed before unread bytes can be interpreted as another
-request. Valid bundles that exceed the documented compilation budgets return
-a structured HTTP 422 response. An unexpected compiler failure returns a
-structured HTTP 500 `internal_error` instead of closing the connection.
+The editor response uses `representation: "editor-1"`. The packaged
+`queuewright-editor-compile.schema.json` describes it. In this response:
+
+- the bundle is present only at `project.bundle`;
+- graph operation nodes omit `desired`, and the client restores it from the plan
+  operation with the same `id`;
+- capability nodes retain their own `desired` values;
+- hashes refer to the complete canonical artifacts, and the client restores
+  those artifacts before presenting or exporting them.
+
+Errors:
+
+- Invalid JSON and parser numeric or nesting limits return a structured HTTP 400
+  `invalid_json` error.
+- Ambiguous HTTP message framing is rejected and the connection is closed before
+  unread bytes can be interpreted as another request.
+- Valid bundles that exceed the documented compilation budgets return a
+  structured HTTP 422 response.
+- An unexpected compiler failure returns a structured HTTP 500 `internal_error`
+  instead of closing the connection.
 
 ## Workflow and project formats
 
